@@ -2,3 +2,4 @@ flask
 astropy
 numpy
 pandas
+gunicorn
