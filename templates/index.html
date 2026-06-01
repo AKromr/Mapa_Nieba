@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mapa nieba</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1>Mapa nieba</h1>
+      <p>Wybierz miejsce obserwacji w Polsce, wpisz datę i godzinę, a następnie wygeneruj widok nieba.</p>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section class="control-panel" aria-label="Dane obserwacji">
+      <form id="observation-form" class="form-grid">
+        <label>
+          Szerokość geograficzna
+          <input id="latitude" type="number" step="0.0001" min="49" max="55" value="52.2297" required>
+        </label>
+
+        <label>
+          Długość geograficzna
+          <input id="longitude" type="number" step="0.0001" min="14" max="25" value="21.0122" required>
+        </label>
+
+        <label>
+          Data
+          <input id="date" type="date" required>
+        </label>
+
+        <label>
+          Godzina
+          <input id="time" type="time" required>
+        </label>
+
+        <button type="submit" class="primary-action">Generuj mapę</button>
+        <button type="button" id="download-pdf" class="secondary-action">Pobierz PDF</button>
+      </form>
+    </section>
+
+    <section class="workspace">
+      <div class="map-panel">
+        <h2>Mapa Polski</h2>
+        <div id="poland-map" class="map"></div>
+      </div>
+
+      <div class="sky-panel">
+        <div class="panel-heading">
+          <h2>Okrągła mapa nieba</h2>
+          <span id="observation-summary"></span>
+        </div>
+        <canvas id="sky-canvas" width="760" height="760" aria-label="Okrągła mapa nieba"></canvas>
+      </div>
+
+      <aside class="constellation-panel">
+        <h2>Widoczne gwiazdozbiory</h2>
+        <div class="selected-panel">
+          <div class="selected-heading">
+            <strong>Zaznaczone</strong>
+            <button type="button" id="clear-constellations" class="tiny-action">Wyczyść wszystko</button>
+          </div>
+          <div id="selected-constellations" class="selected-list">Brak zaznaczeń.</div>
+        </div>
+        <label class="search-field">
+          Wyszukaj
+          <input id="constellation-search" type="search" placeholder="np. Orion, Łabędź, Niedźwiedzica">
+        </label>
+        <div id="constellation-list" class="constellation-list"></div>
+      </aside>
+
+      <div class="three-panel">
+        <div class="panel-heading">
+          <h2>Widok 3D</h2>
+          <span>Obracanie myszką, przybliżanie kółkiem</span>
+        </div>
+        <div id="sky-3d" class="sky-3d"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.164.1/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.164.1/examples/jsm/"
+      }
+    }
+  </script>
+  <script src="{{ url_for('static', filename='js/data.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/poland-map.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/sky-map.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/pdf-export.js') }}"></script>
+  <script type="module" src="{{ url_for('static', filename='js/sky-3d.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
